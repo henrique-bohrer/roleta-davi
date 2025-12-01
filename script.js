@@ -243,6 +243,9 @@
 
     function spinWheel() {
       if (isSpinning) return;
+
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+
       const items = currentData[activeCategory];
       if (items.length === 0) {
         alert("Sem itens nesta categoria! Restaure a lista.");
@@ -258,41 +261,13 @@
       const maxSpins = 8;
       const spinRotations = (Math.random() * (maxSpins - minSpins) + minSpins) * (2 * Math.PI);
 
-      // Calcular onde parar para cair em um item aleatório
-      // O ponteiro está no topo (270 graus ou -90 graus visualmente no canvas padrão sem rotação,
-      // mas como desenhamos 0 no 3 horas, o topo é -PI/2).
-      // Simplificação: Somamos rotação aleatória e calculamos o vencedor depois.
-
-      const targetRotation = currentRotation + spinRotations + (Math.random() * 2 * Math.PI);
-
       const duration = 4000; // 4 segundos
-      const startTime = performance.now();
-
-      function animate(currentTime) {
-        const elapsed = currentTime - startTime;
-        const progress = Math.min(elapsed / duration, 1);
-
-        // Easing function (easeOutCubic) para desacelerar suavemente
-        const ease = 1 - Math.pow(1 - progress, 3);
-
-        const previousRotation = currentRotation;
-        currentRotation = previousRotation + (targetRotation - previousRotation) * (ease * 0.1);
-        // A linha acima é uma interpolação simplificada, vamos usar o valor absoluto do ease:
-        // currentRotation = startRot + (diff * ease) é o correto.
-        // Mas como estamos acumulando `currentRotation` globalmente, faremos diferente:
-
-        // Recalculando corretamente com ease
-        // Precisamos salvar o startRotation antes do loop, mas para simplificar aqui:
-        // Vamos usar velocidade.
-
-        // Abordagem Alternativa mais simples:
-        // Vamos usar requestAnimationFrame com interpolação de valor
-      }
 
       // Nova abordagem de animação mais limpa
       const startRot = currentRotation;
       const totalChange = spinRotations + (Math.random() * 2 * Math.PI);
       let lastSoundTrigger = 0;
+      let startTime = null;
 
       function step(timestamp) {
         if (!startTime) startTime = timestamp;
@@ -322,7 +297,7 @@
           determineWinner();
         }
       }
-      requestAnimationFrame((t) => { startTime = t; step(t); });
+      requestAnimationFrame(step);
     }
 
     function determineWinner() {
