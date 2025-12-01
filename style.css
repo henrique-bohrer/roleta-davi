@@ -1,0 +1,151 @@
+body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #0f172a; /* Slate 900 */
+            color: white;
+            overflow-x: hidden;
+        }
+
+        h1, h2, .comic-font {
+            font-family: 'Bangers', cursive;
+            letter-spacing: 1px;
+        }
+
+        /* Container da Roleta */
+        .wheel-container {
+            position: relative;
+            width: 90vw;
+            max-width: 500px; /* Tamanho máximo da roleta */
+            height: 90vw;
+            max-height: 500px;
+            margin: 0 auto;
+            border-radius: 50%;
+            border: 4px solid #334155;
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.3); /* Brilho roxo */
+            background: #1e293b;
+        }
+
+        canvas {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            transition: transform 3s cubic-bezier(0.25, 0.1, 0.25, 1);
+        }
+
+        /* Seta indicadora */
+        .arrow {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 20px solid transparent;
+            border-right: 20px solid transparent;
+            border-top: 40px solid #f43f5e; /* Rose 500 */
+            z-index: 10;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.5));
+        }
+
+        /* Botão Central de Girar */
+        .spin-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            background: white;
+            color: #0f172a;
+            border-radius: 50%;
+            border: 4px solid #f43f5e;
+            font-weight: bold;
+            font-family: 'Bangers', cursive;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 20;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 15px rgba(244, 63, 94, 0.5);
+            transition: all 0.2s;
+        }
+
+        .spin-btn:hover {
+            transform: translate(-50%, -50%) scale(1.1);
+            background: #f43f5e;
+            color: white;
+        }
+
+        .spin-btn:disabled {
+            background: #475569;
+            border-color: #334155;
+            cursor: not-allowed;
+            color: #94a3b8;
+        }
+
+        /* Layout */
+        .sidebar {
+            background: rgba(30, 41, 59, 0.9);
+            border-right: 1px solid #334155;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 50;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: #1e293b;
+            padding: 2rem;
+            border-radius: 1rem;
+            max-width: 90%;
+            width: 500px;
+            text-align: center;
+            border: 2px solid #8b5cf6;
+            box-shadow: 0 0 30px rgba(139, 92, 246, 0.5);
+            animation: popIn 0.3s ease-out;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .category-btn {
+            transition: all 0.3s;
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-btn.active {
+            background: linear-gradient(90deg, #8b5cf6 0%, #6366f1 100%);
+            border-left: 4px solid #c084fc;
+            padding-left: 1rem;
+        }
+
+        /* Responsividade para mobile */
+        @media (max-width: 768px) {
+            .main-layout {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+                border-right: none;
+                border-bottom: 1px solid #334155;
+                padding-bottom: 1rem;
+            }
+            .wheel-area {
+                padding-top: 2rem;
+            }
+        }
